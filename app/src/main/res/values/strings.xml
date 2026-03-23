@@ -1,0 +1,7 @@
+<resources>
+    <string name="app_name">Rotkaeppchen</string>
+    <string name="hand_to_child">Hand to child</string>
+    <string name="sign_in">Sign in with Google</string>
+    <string name="remove">Remove</string>
+    <string name="empty_whitelist">No videos yet. Share a YouTube video to add one.</string>
+</resources>
