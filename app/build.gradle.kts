@@ -61,5 +61,5 @@ dependencies {
     implementation(libs.play.services.auth)
     implementation(libs.security.crypto)
     implementation(libs.youtube.player)
-    implementation("com.pierfrancescosoffritti.androidyoutubeplayer:custom-ui:13.0.0")
+    implementation(libs.youtube.player.custom.ui)
 }

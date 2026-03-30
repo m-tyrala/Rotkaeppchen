@@ -9,6 +9,14 @@
         <item name="android:statusBarColor">?attr/colorPrimaryVariant</item>
     </style>
 
+    <!-- Fullscreen, no ActionBar — used by PlayerActivity -->
+    <style name="Theme.Rotkaeppchen.Fullscreen" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+        <item name="android:windowFullscreen">true</item>
+        <item name="android:windowContentOverlay">@null</item>
+        <item name="android:statusBarColor">@android:color/black</item>
+        <item name="android:navigationBarColor">@android:color/black</item>
+    </style>
+
     <!-- Transparent dialog theme for ShareReceiverActivity -->
     <style name="Theme.Rotkaeppchen.Dialog" parent="Theme.MaterialComponents.DayNight.Dialog">
         <item name="windowNoTitle">true</item>

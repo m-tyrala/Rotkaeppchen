@@ -35,8 +35,43 @@ class WhitelistRepository(private val context: Context) {
         write(list)
     }
 
+    suspend fun clearAll() = withContext(Dispatchers.IO) { write(emptyList()) }
+
     suspend fun contains(videoId: String): Boolean =
         getAll().any { it.videoId == videoId }
+
+    /** Merges entries from a JSON string, skipping duplicates. */
+    suspend fun mergeFromJson(json: String) = withContext(Dispatchers.IO) {
+        val existing = getAll()
+        val existingIds = existing.map { it.videoId }.toSet()
+        val imported = parseEntries(json)
+        val merged = existing + imported.filter { it.videoId !in existingIds }
+        write(merged)
+    }
+
+    fun toJson(entries: List<VideoEntry>): String {
+        val array = JSONArray()
+        entries.forEach { entry ->
+            array.put(JSONObject().apply {
+                put("videoId", entry.videoId)
+                put("title", entry.title)
+                put("thumbnailUrl", entry.thumbnailUrl)
+            })
+        }
+        return array.toString(2)
+    }
+
+    private fun parseEntries(json: String): List<VideoEntry> {
+        val array = JSONArray(json)
+        return List(array.length()) { i ->
+            val obj = array.getJSONObject(i)
+            VideoEntry(
+                videoId = obj.getString("videoId"),
+                title = obj.getString("title"),
+                thumbnailUrl = obj.getString("thumbnailUrl"),
+            )
+        }
+    }
 
     private fun write(entries: List<VideoEntry>) {
         val array = JSONArray()

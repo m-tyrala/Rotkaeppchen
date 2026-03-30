@@ -2,6 +2,12 @@
     <string name="app_name">Rotkaeppchen</string>
     <string name="hand_to_child">Hand to child</string>
     <string name="sign_in">Sign in with Google</string>
+    <string name="sign_out">Sign out</string>
+    <string name="signed_in">Signed in with Google</string>
     <string name="remove">Remove</string>
     <string name="empty_whitelist">No videos yet. Share a YouTube video to add one.</string>
+    <string name="export_list">Export</string>
+    <string name="import_list">Import</string>
+    <string name="clear_all">Clear all</string>
+    <string name="clear_all_confirm">Remove all videos from the whitelist?</string>
 </resources>

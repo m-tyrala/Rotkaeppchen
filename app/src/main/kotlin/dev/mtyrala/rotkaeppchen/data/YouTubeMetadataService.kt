@@ -4,24 +4,27 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import org.json.JSONObject
 import java.net.URL
+import java.net.URLEncoder
 
 object YouTubeMetadataService {
 
-    suspend fun fetch(videoId: String, apiKey: String): VideoEntry? = withContext(Dispatchers.IO) {
+    /**
+     * Fetches video title and thumbnail via YouTube's public oEmbed endpoint.
+     * No API key required.
+     */
+    suspend fun fetch(videoId: String): VideoEntry? = withContext(Dispatchers.IO) {
         runCatching {
-            val url = "https://www.googleapis.com/youtube/v3/videos" +
-                "?part=snippet&id=$videoId&key=$apiKey"
+            val videoUrl = URLEncoder.encode(
+                "https://www.youtube.com/watch?v=$videoId", "UTF-8"
+            )
+            val url = "https://www.youtube.com/oembed?url=$videoUrl&format=json"
             val response = URL(url).readText()
             val json = JSONObject(response)
-            val items = json.getJSONArray("items")
-            if (items.length() == 0) return@withContext null
-            val snippet = items.getJSONObject(0).getJSONObject("snippet")
-            val title = snippet.getString("title")
-            val thumbnailUrl = snippet
-                .getJSONObject("thumbnails")
-                .getJSONObject("medium")
-                .getString("url")
-            VideoEntry(videoId = videoId, title = title, thumbnailUrl = thumbnailUrl)
+            VideoEntry(
+                videoId = videoId,
+                title = json.getString("title"),
+                thumbnailUrl = json.getString("thumbnail_url"),
+            )
         }.getOrNull()
     }
 }

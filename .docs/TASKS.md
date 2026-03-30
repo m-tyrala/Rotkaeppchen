@@ -20,6 +20,7 @@ Package: `dev.mtyrala.rotkaeppchen`
 - [x] Video ID extraction (youtu.be / watch?v= / shorts/)
 - [x] Wire up: fetch metadata → save → toast confirmation
 - [x] Dialog theme so it overlays YouTube without a full screen switch
+- [x] Playlist share support — scrapes `ytInitialData` from playlist page, adds all videos (up to ~100)
 
 ## Kid Screen
 - [x] `MainActivity` — `RecyclerView` of whitelisted videos (thumbnail + title)
@@ -30,19 +31,25 @@ Package: `dev.mtyrala.rotkaeppchen`
 - [x] `PlayerActivity` — full-screen, landscape-locked
 - [x] `YouTubePlayerView` with `DefaultPlayerUiController`
 - [x] `IFramePlayerOptions`: controls=0, rel=0, ivLoadPolicy=3, ccLoadPolicy=0
-- [ ] Pause-overlay suppression (JS `setInterval` workaround)
+- [x] Pause-overlay suppression (JS `setInterval` workaround)
 - [x] Auto-advance to next whitelisted video on `ENDED`
+- [x] Fullscreen immersive mode (no ActionBar, no status/nav bars)
+- [x] Video carousel overlay (tap to show, auto-hide after 4s)
+- [x] Suppress carousel during first 60 seconds of video
+- [x] Randomize video order per session (process-level seed)
 
 ## Parent Config
 - [x] `ParentConfigActivity` — app launcher entry point, whitelist editor (list + remove per item)
 - [x] "Hand to child" button — launches `MainActivity` with `FLAG_NEW_TASK | FLAG_CLEAR_TASK`
-- [ ] Google Sign-In flow
-- [ ] Premium cookie planting into `CookieManager`
+- [x] Google Sign-In flow (`WebSignInActivity` — full-screen WebView → youtube.com/signin)
+- [x] Premium cookie planting into `CookieManager` (on successful YouTube landing)
+- [x] Export whitelist to JSON (share via Android share sheet)
+- [x] Import whitelist from JSON file (merge, skip duplicates)
 
 ## Assets
 - [ ] Design and add launcher icon (`mipmap/ic_launcher` + `ic_launcher_round`)
 
 ## Polish & Compliance
 - [ ] Child-directed flag in Google API Console
-- [ ] `tfua=1` embed param in player
+- [ ] `tfua=1` embed param in player — **blocked**: `IFramePlayerOptions.Builder` has no custom-param API; requires either forking the library or injecting via the player WebView URL after load
 - [ ] Manual smoke test: share video → appears in kid list → plays ad-free

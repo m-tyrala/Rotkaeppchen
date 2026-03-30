@@ -22,7 +22,7 @@ class MainActivity : AppCompatActivity() {
         recyclerView.layoutManager = LinearLayoutManager(this)
 
         lifecycleScope.launch {
-            val videos = repo.getAll()
+            val videos = SessionShuffle.shuffle(repo.getAll())
             recyclerView.adapter = VideoAdapter(videos, ::onVideoSelected)
         }
     }
